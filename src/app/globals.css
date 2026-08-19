@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #121212;
+  --card: #F9F9FB;
+  --card-border: #E5E5EA;
+  --primary: #D4AF37; /* Clean luxury gold */
+  --primary-hover: #AA7C11;
+  --muted: #8E8E93;
+}
+
+.dark {
+  --background: #0B0B0C; /* Solid luxury black */
+  --foreground: #F5F5F3;
+  --card: #121214;
+  --card-border: #222222;
+  --primary: #E5C558; /* Bright gold for dark mode contrast */
+  --primary-hover: #F7D56B;
+  --muted: #888888;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-primary-gold: var(--primary);
+  --color-primary-gold-hover: var(--primary-hover);
+  --color-muted-gray: var(--muted);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Luxury Utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dark .glass {
+  background: rgba(18, 18, 18, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #F3E7C4 0%, #D4AF37 50%, #AA7C11 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-border-hover {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gold-border-hover:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+}
+
+/* Shimmer Button Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-button {
+  background: linear-gradient(90deg, #121212 0%, #2c2c2c 25%, #D4AF37 50%, #2c2c2c 75%, #121212 100%);
+  background-size: 200% auto;
+  color: #FFFFFF !important;
+  transition: all 0.3s ease;
+}
+
+.dark .shimmer-button {
+  background: linear-gradient(90deg, #050505 0%, #151515 25%, #E5C558 50%, #151515 75%, #050505 100%);
+  background-size: 200% auto;
+}
+
+.shimmer-button:hover {
+  animation: shimmer 2s infinite linear;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
